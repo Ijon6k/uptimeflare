@@ -1,29 +1,10 @@
 .header {
   height: rem(64px);
-  margin-bottom: rem(68px);
-  background: light-dark(rgba(255, 255, 255, 0.68), rgba(24, 19, 38, 0.68));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: rem(1px) solid light-dark(rgba(196, 181, 253, 0.4), rgba(196, 181, 253, 0.16));
-  position: relative;
-}
-
-.header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(249, 168, 212, 0.65),
-    rgba(196, 181, 253, 0.75),
-    rgba(186, 230, 253, 0.65),
-    transparent
-  );
-  pointer-events: none;
+  margin-bottom: rem(72px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid #ebe3fa;
 }
 
 .inner {
@@ -39,21 +20,21 @@
   padding: rem(8px) rem(14px);
   border-radius: 999px;
   text-decoration: none;
-  color: light-dark(#4a3d66, #e2d9f3);
+  color: #4f4169;
   font-size: var(--mantine-font-size-sm);
-  font-weight: 500;
-  border: 1px solid transparent;
+  font-weight: 600;
+  border: 1.5px solid transparent;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 
   @mixin hover {
-    background-color: light-dark(rgba(249, 168, 212, 0.22), rgba(196, 181, 253, 0.14));
-    border-color: light-dark(rgba(196, 181, 253, 0.45), rgba(196, 181, 253, 0.28));
-    color: light-dark(#6d28d9, #f9a8d4);
+    background-color: rgba(255, 214, 232, 0.45);
+    border-color: #f9a8d4;
+    color: #be185d;
   }
 
   [data-mantine-color-scheme] &[data-active] {
-    background: linear-gradient(135deg, #f472b6, #a78bfa);
-    color: #ffffff;
-    border-color: transparent;
+    background-color: #e2d9ff;
+    color: #5b21b6;
+    border-color: #c4b5fd;
   }
 }

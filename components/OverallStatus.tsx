@@ -88,42 +88,13 @@ export default function OverallStatus({
   return (
     <Container size="md" mt="xl">
       <Center>
-        <div className="status-halo">
-          {icon}
-          {/* Subtle 4-point pastel sparkle ornaments */}
-          <svg
-            className="sparkle-ornament sparkle-top-right"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-          </svg>
-          <svg
-            className="sparkle-ornament sparkle-bottom-left"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-          </svg>
-          <svg
-            className="sparkle-ornament sparkle-top-left"
-            width="10"
-            height="10"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-          </svg>
-        </div>
+        <div className="status-badge">{icon}</div>
       </Center>
-      <Title mt="md" style={{ textAlign: 'center', letterSpacing: '-0.02em' }} order={1}>
+      <Title
+        mt="md"
+        style={{ textAlign: 'center', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}
+        order={1}
+      >
         {statusString}
       </Title>
       <Title

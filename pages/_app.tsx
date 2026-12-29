@@ -18,7 +18,7 @@ const theme = createTheme({
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <NoSsr>
-      <MantineProvider defaultColorScheme="auto" theme={theme}>
+      <MantineProvider forceColorScheme="light" theme={theme}>
         <Component {...pageProps} />
       </MantineProvider>
     </NoSsr>

@@ -46,16 +46,16 @@ export default function DetailChart({
     datasets: [
       {
         data: latencyData,
-        borderColor: '#a78bfa',
+        borderColor: '#818cf8',
         borderWidth: 2.25,
         fill: true,
         backgroundColor: (context: any) => {
           const { ctx, chartArea } = context.chart
-          if (!chartArea) return 'rgba(167, 139, 250, 0.14)'
+          if (!chartArea) return 'rgba(196, 181, 253, 0.25)'
           const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom)
-          gradient.addColorStop(0, 'rgba(244, 114, 182, 0.24)')
-          gradient.addColorStop(0.5, 'rgba(167, 139, 250, 0.16)')
-          gradient.addColorStop(1, 'rgba(147, 197, 253, 0.0)')
+          gradient.addColorStop(0, 'rgba(255, 182, 217, 0.35)')
+          gradient.addColorStop(0.55, 'rgba(196, 181, 253, 0.24)')
+          gradient.addColorStop(1, 'rgba(186, 230, 253, 0.04)')
           return gradient
         },
         radius: 0,
