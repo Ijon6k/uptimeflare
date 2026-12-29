@@ -1,40 +1,55 @@
 .header {
-  height: rem(64px);
-  margin-bottom: rem(72px);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid #ebe3fa;
+  height: rem(56px);
+  background: transparent;
+  border-bottom: 1px solid #232530;
 }
 
 .inner {
-  height: rem(64px);
+  height: rem(56px);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
+.wordmark {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e6e8ec;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.wordmarkSlash {
+  color: #ffc2ea;
+  margin: 0 2px;
+}
+
+.wordmark:hover {
+  color: #ffd6ee;
+}
+
 .link {
   display: block;
   line-height: 1;
-  padding: rem(8px) rem(14px);
-  border-radius: 999px;
+  padding: rem(6px) rem(10px);
+  border-radius: 2px;
   text-decoration: none;
-  color: #4f4169;
-  font-size: var(--mantine-font-size-sm);
-  font-weight: 600;
-  border: 1.5px solid transparent;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #7e8594;
+  border: 1px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
 
   @mixin hover {
-    background-color: rgba(255, 214, 232, 0.45);
-    border-color: #f9a8d4;
-    color: #be185d;
+    color: #e6e8ec;
+    border-color: #232530;
   }
 
   [data-mantine-color-scheme] &[data-active] {
-    background-color: #e2d9ff;
-    color: #5b21b6;
-    border-color: #c4b5fd;
+    color: #ffd6ee;
+    border-color: rgba(255, 194, 234, 0.35);
+    background-color: rgba(255, 194, 234, 0.06);
   }
 }

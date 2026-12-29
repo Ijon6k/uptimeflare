@@ -1,116 +1,320 @@
-/* Minimal Bright Pastel Stationery System: Blush Pink · Lavender · Baby Sky Blue */
+/* Sharp Minimal Dark-Mode Technical Dashboard — Pastel Pink & Lavender Accents */
 
 :root {
-  --pastel-pink: #ffd6e8;
-  --pastel-pink-accent: #f472b6;
-  --pastel-lavender: #e2d9ff;
-  --pastel-lavender-accent: #8b5cf6;
-  --pastel-sky: #cbeaff;
-  --pastel-sky-accent: #38bdf8;
-  --pastel-mint: #5eead4;
+  --bg-canvas: #0d0f12;
+  --bg-surface: #13161c;
+  --border-hairline: #232530;
+  --text-primary: #e6e8ec;
+  --text-muted: #7e8594;
+  --accent-pink: #ffd6ee;
+  --accent-pink-bar: #ffc2ea;
+  --accent-lavender: #c4b5fd;
+  --status-ok: #86efac;
+  --status-warn: #fcd34d;
+  --status-down: #fda4af;
 
-  --surface-bg: #fff9fc;
-  --surface-card: rgba(255, 255, 255, 0.92);
-  --surface-border: #e6dcf8;
-  --text-primary: #322845;
-  --text-muted: #7b6e96;
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 html,
 body {
-  background-color: var(--surface-bg);
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
+  font-family: var(--font-sans);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Airy morning-sky pastel mesh backdrop */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 65% 50% at 8% 0%, #ffd6e8 0%, transparent 65%),
-    radial-gradient(ellipse 60% 50% at 92% 4%, #cbeaff 0%, transparent 65%),
-    radial-gradient(ellipse 75% 55% at 50% 100%, #e6dfff 0%, transparent 70%),
-    #fff9fc;
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Minimal fine graph-paper grid texture (Japanese stationery feel) */
-body::after {
-  content: '';
+/* ============================================================
+   Static Ambient Background Layers (z-0, pointer-events: none)
+   ============================================================ */
+
+.bg-star-dots {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(167, 139, 250, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167, 139, 250, 0.085) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 40%, transparent 100%);
+    radial-gradient(1px 1px at 14px 22px, rgba(255, 240, 248, 0.24), transparent 100%),
+    radial-gradient(1px 1px at 88px 46px, rgba(196, 181, 253, 0.22), transparent 100%),
+    radial-gradient(1.2px 1.2px at 152px 18px, rgba(255, 240, 248, 0.16), transparent 100%),
+    radial-gradient(1px 1px at 42px 96px, rgba(196, 181, 253, 0.18), transparent 100%),
+    radial-gradient(1.2px 1.2px at 118px 112px, rgba(255, 240, 248, 0.28), transparent 100%),
+    radial-gradient(1px 1px at 196px 78px, rgba(196, 181, 253, 0.12), transparent 100%),
+    radial-gradient(1px 1px at 230px 144px, rgba(255, 240, 248, 0.2), transparent 100%),
+    radial-gradient(1px 1px at 66px 158px, rgba(196, 181, 253, 0.09), transparent 100%),
+    radial-gradient(1.2px 1.2px at 176px 190px, rgba(255, 240, 248, 0.14), transparent 100%),
+    radial-gradient(1px 1px at 28px 196px, rgba(196, 181, 253, 0.24), transparent 100%),
+    radial-gradient(1px 1px at 254px 36px, rgba(255, 240, 248, 0.1), transparent 100%),
+    radial-gradient(1.2px 1.2px at 134px 226px, rgba(196, 181, 253, 0.2), transparent 100%);
+  background-size: 270px 240px;
 }
 
-/* Clean tactile white card with soft pastel offset shadow */
-.pastel-card {
+.bg-halftone-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/halftone-stars.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 45%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 85%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 45%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 85%);
+}
+
+.bg-sakura-flower {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: min(440px, 42vw);
+  height: auto;
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  user-select: none;
+}
+
+/* Main content strictly above ambient layers */
+.app-shell {
   position: relative;
-  background: var(--surface-card) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid var(--surface-border) !important;
-  box-shadow:
-    0 6px 0 rgba(226, 217, 255, 0.55),
-    0 20px 44px -20px rgba(139, 92, 246, 0.16) !important;
-  border-radius: 20px !important;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Minimal crisp status icon badge */
-.status-badge {
+/* ============================================================
+   Top 1px Poll Countdown Progress Bar
+   ============================================================ */
+
+.poll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 50;
+  background: transparent;
+  pointer-events: none;
+}
+
+.poll-progress-fill {
+  height: 1px;
+  background: var(--accent-pink-bar);
+  transform-origin: left center;
+  transition: width 1s linear;
+}
+
+/* ============================================================
+   Content Container & Hairline Sections
+   ============================================================ */
+
+.dashboard-container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 28px 0 22px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.status-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.status-heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.status-strip-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.status-meta-sep {
+  color: var(--border-hairline);
+}
+
+.next-check {
+  color: var(--accent-pink);
+}
+
+/* Monitor rows separated strictly by 1px hairlines (no nested cards) */
+.monitor-section {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.monitor-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.monitor-name {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
-  background: #ffffff;
-  border: 1.5px solid var(--surface-border);
-  box-shadow:
-    0 4px 0 rgba(226, 217, 255, 0.65),
-    0 12px 24px -10px rgba(139, 92, 246, 0.16);
-}
-
-/* Crisp pastel uptime pill ticks */
-.uptime-pill {
-  transition: transform 120ms ease;
-}
-
-.uptime-pill:hover {
-  transform: scaleY(1.16);
-}
-
-/* Clean subtle footer divider */
-.pastel-divider {
-  height: 1px;
-  border: 0;
-  margin: 36px auto 14px;
-  max-width: 865px;
-  background: rgba(196, 181, 253, 0.45);
-}
-
-.pastel-footer a {
-  color: #7c3aed;
-  text-decoration: none;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
   font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
-.pastel-footer a:hover {
-  color: #db2777;
+.monitor-name:hover {
+  color: var(--accent-pink);
+}
+
+.monitor-uptime {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.uptime-tick {
+  height: 22px;
+  flex: 1 1 0;
+  min-width: 2px;
+  max-width: 8px;
+  border-radius: 2px;
+  transition: opacity 120ms ease;
+}
+
+.uptime-tick:hover {
+  opacity: 0.78;
+}
+
+.chart-wrap {
+  margin-top: 18px;
+  height: 148px;
+}
+
+/* Mantine overrides for flat sharp dark technical aesthetic */
+.mantine-Accordion-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mantine-Accordion-control {
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--text-primary);
+}
+
+.mantine-Accordion-control:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mantine-Accordion-panel {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mantine-Modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.mantine-Modal-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mantine-Tooltip-tooltip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Footer */
+.minimal-footer {
+  margin-top: auto;
+  padding: 24px 20px 28px;
+}
+
+.minimal-footer-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.minimal-footer a {
+  color: var(--accent-lavender);
+  text-decoration: none;
+}
+
+.minimal-footer a:hover {
+  color: var(--accent-pink);
   text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uptime-pill {
+  .poll-progress-fill,
+  .uptime-tick {
     transition: none;
   }
 }

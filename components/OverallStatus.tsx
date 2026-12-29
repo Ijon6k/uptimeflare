@@ -1,9 +1,7 @@
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
-import { Center, Container, Title, Collapse, Button, Box } from '@mantine/core'
-import { IconCircleCheck, IconAlertCircle, IconPlus, IconMinus } from '@tabler/icons-react'
+import { Collapse } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import MaintenanceAlert from './MaintenanceAlert'
-import { pageConfig } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
 
 function useWindowVisibility() {
@@ -26,23 +24,23 @@ export default function OverallStatus({
   monitors: MonitorTarget[]
 }) {
   const { t } = useTranslation('common')
-  let group = pageConfig.group
-  let groupedMonitor = (group && Object.keys(group).length > 0) || false
 
   let statusString = ''
-  let icon = <IconAlertCircle style={{ width: 52, height: 52, color: '#f43f5e' }} />
+  let dotColor = '#fda4af'
   if (state.overallUp === 0 && state.overallDown === 0) {
     statusString = t('No data yet')
+    dotColor = '#7e8594'
   } else if (state.overallUp === 0) {
     statusString = t('All systems not operational')
   } else if (state.overallDown === 0) {
     statusString = t('All systems operational')
-    icon = <IconCircleCheck style={{ width: 52, height: 52, color: '#10b981' }} />
+    dotColor = '#86efac'
   } else {
     statusString = t('Some systems not operational', {
       down: state.overallDown,
       total: state.overallUp + state.overallDown,
     })
+    dotColor = '#fcd34d'
   }
 
   const [openTime] = useState(Math.round(Date.now() / 1000))
@@ -53,13 +51,19 @@ export default function OverallStatus({
   useEffect(() => {
     const interval = setInterval(() => {
       if (!isWindowVisible) return
-      if (currentTime - state.lastUpdate > 300 && currentTime - openTime > 30) {
+      const nowSec = Math.round(Date.now() / 1000)
+      if (nowSec - state.lastUpdate > 300 && nowSec - openTime > 30) {
         window.location.reload()
       }
-      setCurrentTime(Math.round(Date.now() / 1000))
+      setCurrentTime(nowSec)
     }, 1000)
     return () => clearInterval(interval)
-  })
+  }, [isWindowVisible, openTime, state.lastUpdate])
+
+  const elapsed = Math.max(0, currentTime - state.lastUpdate)
+  const secondsIntoCycle = elapsed % 60
+  const nextCheckIn = 60 - secondsIntoCycle
+  const progressPercent = (secondsIntoCycle / 60) * 100
 
   const now = new Date()
 
@@ -86,62 +90,61 @@ export default function OverallStatus({
     }))
 
   return (
-    <Container size="md" mt="xl">
-      <Center>
-        <div className="status-badge">{icon}</div>
-      </Center>
-      <Title
-        mt="md"
-        style={{ textAlign: 'center', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}
-        order={1}
-      >
-        {statusString}
-      </Title>
-      <Title
-        mt="xs"
-        style={{ textAlign: 'center', color: 'var(--text-muted)', fontWeight: 500 }}
-        order={5}
-      >
-        {t('Last updated on', {
-          date: new Date(state.lastUpdate * 1000).toLocaleString(),
-          seconds: currentTime - state.lastUpdate,
-        })}
-      </Title>
+    <>
+      {/* Razor-thin 1px fixed poll countdown progress bar */}
+      <div className="poll-progress-track" aria-hidden="true">
+        <div className="poll-progress-fill" style={{ width: `${progressPercent}%` }} />
+      </div>
 
-      {/* Upcoming Maintenance */}
-      {upcomingMaintenances.length > 0 && (
-        <>
-          <Title mt="4px" style={{ textAlign: 'center', color: '#70778c' }} order={5}>
-            {t('upcoming maintenance', { count: upcomingMaintenances.length })}{' '}
-            <span
-              style={{ textDecoration: 'underline', cursor: 'pointer' }}
-              onClick={() => setExpandUpcoming(!expandUpcoming)}
-            >
-              {expandUpcoming ? t('Hide') : t('Show')}
+      <section className="dashboard-container">
+        <div className="status-strip">
+          <div className="status-strip-left">
+            <span className="status-dot" style={{ backgroundColor: dotColor }} />
+            <h1 className="status-heading">{statusString}</h1>
+          </div>
+
+          <div className="status-strip-meta">
+            <span>
+              {t('Last updated on', {
+                date: new Date(state.lastUpdate * 1000).toLocaleString(),
+                seconds: elapsed,
+              })}
             </span>
-          </Title>
+            <span className="status-meta-sep">|</span>
+            <span className="next-check">next check: {nextCheckIn}s</span>
+          </div>
+        </div>
 
-          <Collapse in={expandUpcoming}>
-            {upcomingMaintenances.map((maintenance, idx) => (
-              <MaintenanceAlert
-                key={`upcoming-${idx}`}
-                maintenance={maintenance}
-                style={{ maxWidth: groupedMonitor ? '897px' : '865px' }}
-                upcoming
-              />
-            ))}
-          </Collapse>
-        </>
-      )}
+        {/* Upcoming Maintenance */}
+        {upcomingMaintenances.length > 0 && (
+          <div style={{ marginTop: 12 }}>
+            <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              {t('upcoming maintenance', { count: upcomingMaintenances.length })}{' '}
+              <span
+                style={{
+                  color: 'var(--accent-lavender)',
+                  textDecoration: 'underline',
+                  cursor: 'pointer',
+                }}
+                onClick={() => setExpandUpcoming(!expandUpcoming)}
+              >
+                {expandUpcoming ? t('Hide') : t('Show')}
+              </span>
+            </div>
 
-      {/* Active Maintenance */}
-      {activeMaintenances.map((maintenance, idx) => (
-        <MaintenanceAlert
-          key={`active-${idx}`}
-          maintenance={maintenance}
-          style={{ maxWidth: groupedMonitor ? '897px' : '865px' }}
-        />
-      ))}
-    </Container>
+            <Collapse in={expandUpcoming}>
+              {upcomingMaintenances.map((maintenance, idx) => (
+                <MaintenanceAlert key={`upcoming-${idx}`} maintenance={maintenance} upcoming />
+              ))}
+            </Collapse>
+          </div>
+        )}
+
+        {/* Active Maintenance */}
+        {activeMaintenances.map((maintenance, idx) => (
+          <MaintenanceAlert key={`active-${idx}`} maintenance={maintenance} />
+        ))}
+      </section>
+    </>
   )
 }

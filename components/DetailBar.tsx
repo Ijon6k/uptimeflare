@@ -48,7 +48,6 @@ export default function DetailBar({
       const overlap = overlapLen(dayStart, dayEnd, incidentStart, incidentEnd)
       dayDownTime += overlap
 
-      // Incident history for the day
       if (overlap > 0) {
         for (let i = 0; i < incident.error.length; i++) {
           let partStart = incident.start[i]
@@ -102,14 +101,9 @@ export default function DetailBar({
         }
       >
         <div
-          className="uptime-pill"
+          className="uptime-tick"
           style={{
-            height: '24px',
-            width: '7px',
             background: getColor(dayPercent, false),
-            borderRadius: '999px',
-            marginLeft: '1px',
-            marginRight: '1px',
             cursor: dayDownTime > 0 ? 'pointer' : 'default',
           }}
           onClick={() => {
@@ -121,11 +115,13 @@ export default function DetailBar({
                 })
               )
               setModelContent(
-                <>
+                <div className="font-mono" style={{ fontSize: '0.8rem' }}>
                   {incidentReasons.map((reason, index) => (
-                    <div key={index}>{reason}</div>
+                    <div key={index} style={{ marginBottom: 4 }}>
+                      {reason}
+                    </div>
                   ))}
-                </>
+                </div>
               )
               setModalOpened(true)
             }
@@ -149,8 +145,9 @@ export default function DetailBar({
         style={{
           display: 'flex',
           flexWrap: 'nowrap',
-          marginTop: '10px',
-          marginBottom: '5px',
+          gap: '2px',
+          marginTop: '6px',
+          marginBottom: '6px',
         }}
         visibleFrom="540"
         ref={barRef}

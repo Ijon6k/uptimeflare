@@ -1,4 +1,4 @@
-import { Container, Group, Image } from '@mantine/core'
+import { Group } from '@mantine/core'
 import classes from '@/styles/Header.module.css'
 import { pageConfig } from '@/uptime.config'
 import { PageConfigLink } from '@/types/config'
@@ -12,6 +12,7 @@ export default function Header({ style }: { style?: React.CSSProperties }) {
         key={i}
         href={link.link}
         target={link.link.startsWith('/') ? undefined : '_blank'}
+        rel={link.link.startsWith('/') ? undefined : 'noopener noreferrer'}
         className={classes.link}
         data-active={link.highlight}
       >
@@ -24,30 +25,19 @@ export default function Header({ style }: { style?: React.CSSProperties }) {
 
   return (
     <header className={classes.header} style={style}>
-      <Container size="md" className={classes.inner}>
-        <div>
-          <a
-            href={location.pathname == '/' ? 'https://github.com/lyc8503/UptimeFlare' : '/'}
-            target={location.pathname == '/' ? '_blank' : undefined}
-          >
-            <Image
-              src={pageConfig.logo ?? '/logo.svg'}
-              h={56}
-              w={{ base: 140, sm: 190 }}
-              fit="contain"
-              alt="logo"
-            />
-          </a>
-        </div>
+      <div className={`dashboard-container ${classes.inner}`}>
+        <a href="/" className={classes.wordmark}>
+          ijon6k<span className={classes.wordmarkSlash}>//</span>status
+        </a>
 
-        <Group gap={5} visibleFrom="sm">
+        <Group gap={6} visibleFrom="sm">
           {links?.map(linkToElement)}
         </Group>
 
-        <Group gap={5} hiddenFrom="sm">
+        <Group gap={6} hiddenFrom="sm">
           {links?.filter((link) => link.highlight || link.link.startsWith('/')).map(linkToElement)}
         </Group>
-      </Container>
+      </div>
     </header>
   )
 }

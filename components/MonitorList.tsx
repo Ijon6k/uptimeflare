@@ -1,5 +1,5 @@
 import { MonitorState, MonitorTarget } from '@/types/config'
-import { Accordion, Card, Center, Text } from '@mantine/core'
+import { Accordion, Text } from '@mantine/core'
 import MonitorDetail from './MonitorDetail'
 import { pageConfig } from '@/uptime.config'
 import { useEffect, useState } from 'react'
@@ -22,11 +22,11 @@ function countDownCount(state: MonitorState, ids: string[]) {
 function getStatusTextColor(state: MonitorState, ids: string[]) {
   let downCount = countDownCount(state, ids)
   if (downCount === 0) {
-    return '#059669'
+    return '#86efac'
   } else if (downCount === ids.length) {
-    return '#df484a'
+    return '#fda4af'
   } else {
-    return '#f29030'
+    return '#fcd34d'
   }
 }
 
@@ -53,12 +53,11 @@ export default function MonitorList({
   }, [expandedGroups])
 
   if (groupedMonitor) {
-    // Grouped monitors
     content = (
       <Accordion
         multiple
         defaultValue={Object.keys(group)}
-        variant="contained"
+        variant="default"
         value={expandedGroups}
         onChange={(values) => setExpandedGroups(values)}
       >
@@ -73,12 +72,12 @@ export default function MonitorList({
                   alignItems: 'center',
                 }}
               >
-                <div>{groupName}</div>
+                <div style={{ fontWeight: 600 }}>{groupName}</div>
                 <Text
-                  fw={500}
+                  className="font-mono"
                   style={{
-                    display: 'inline',
-                    paddingRight: '5px',
+                    fontSize: '0.78rem',
+                    paddingRight: '8px',
                     color: getStatusTextColor(state, group[groupName]),
                   }}
                 >
@@ -92,10 +91,8 @@ export default function MonitorList({
                 .filter((monitor) => group[groupName].includes(monitor.id))
                 .sort((a, b) => group[groupName].indexOf(a.id) - group[groupName].indexOf(b.id))
                 .map((monitor) => (
-                  <div key={monitor.id}>
-                    <Card.Section ml="xs" mr="xs">
-                      <MonitorDetail monitor={monitor} state={state} />
-                    </Card.Section>
+                  <div key={monitor.id} className="monitor-section">
+                    <MonitorDetail monitor={monitor} state={state} />
                   </div>
                 ))}
             </Accordion.Panel>
@@ -104,31 +101,12 @@ export default function MonitorList({
       </Accordion>
     )
   } else {
-    // Ungrouped monitors
     content = monitors.map((monitor) => (
-      <div key={monitor.id}>
-        <Card.Section ml="xs" mr="xs">
-          <MonitorDetail monitor={monitor} state={state} />
-        </Card.Section>
+      <div key={monitor.id} className="monitor-section">
+        <MonitorDetail monitor={monitor} state={state} />
       </div>
     ))
   }
 
-  return (
-    <Center>
-      <Card
-        className="pastel-card"
-        shadow="sm"
-        padding="lg"
-        radius="xl"
-        ml="md"
-        mr="md"
-        mt="xl"
-        withBorder={!groupedMonitor}
-        style={{ width: groupedMonitor ? '897px' : '865px' }}
-      >
-        {content}
-      </Card>
-    </Center>
-  )
+  return <section className="dashboard-container">{content}</section>
 }

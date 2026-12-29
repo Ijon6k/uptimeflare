@@ -1,15 +1,15 @@
 function getColor(percent: number | string, darker: boolean): string {
   percent = Number(percent)
   if (percent >= 99.9) {
-    return darker ? '#059669' : '#34d399'
+    return darker ? '#86efac' : '#86efac'
   } else if (percent >= 99) {
-    return darker ? '#0284c7' : '#7dd3fc'
+    return darker ? '#c4b5fd' : '#c4b5fd'
   } else if (percent >= 95) {
-    return darker ? '#d97706' : '#fcd34d'
+    return '#fcd34d'
   } else if (Number.isNaN(percent)) {
-    return '#ede7f6'
+    return '#1d2028'
   } else {
-    return darker ? '#e11d48' : '#fda4af'
+    return '#fda4af'
   }
 }
 

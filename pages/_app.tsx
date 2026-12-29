@@ -7,18 +7,26 @@ import '@/util/i18n'
 
 const theme = createTheme({
   primaryColor: 'violet',
-  fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  fontFamily: '"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  fontFamilyMonospace: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   headings: {
-    fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    fontWeight: '700',
+    fontFamily: '"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    fontWeight: '600',
   },
-  defaultRadius: 'lg',
+  defaultRadius: 'xs',
+  radius: {
+    xs: '2px',
+    sm: '4px',
+    md: '4px',
+    lg: '4px',
+    xl: '4px',
+  },
 })
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <NoSsr>
-      <MantineProvider forceColorScheme="light" theme={theme}>
+      <MantineProvider forceColorScheme="dark" theme={theme}>
         <Component {...pageProps} />
       </MantineProvider>
     </NoSsr>

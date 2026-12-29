@@ -1,6 +1,6 @@
 import Head from 'next/head'
 
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Archivo, JetBrains_Mono } from 'next/font/google'
 import { MonitorTarget } from '@/types/config'
 import { maintenances, pageConfig } from '@/uptime.config'
 import OverallStatus from '@/components/OverallStatus'
@@ -13,7 +13,12 @@ import { useTranslation } from 'react-i18next'
 import { CompactedMonitorStateWrapper, getFromStore } from '@/worker/src/store'
 
 export const runtime = 'experimental-edge'
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
+const archivo = Archivo({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-archivo' })
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jb-mono',
+})
 
 export default function Home({
   compactedStateStr,
@@ -32,10 +37,10 @@ export default function Home({
   if (monitorId) {
     const monitor = monitors.find((monitor) => monitor.id === monitorId)
     if (!monitor || !state) {
-      return <Text fw={700}>{t('Monitor not found', { id: monitorId })}</Text>
+      return <Text fw={600}>{t('Monitor not found', { id: monitorId })}</Text>
     }
     return (
-      <div style={{ maxWidth: '810px' }}>
+      <div style={{ maxWidth: '810px', padding: '16px' }}>
         <MonitorDetail monitor={monitor} state={state} />
       </div>
     )
@@ -48,22 +53,31 @@ export default function Home({
         <link rel="icon" href={pageConfig.favicon ?? '/favicon.png'} />
       </Head>
 
-      <main className={jakarta.className}>
+      {/* Static ambient background layers (z-0, pointer-events: none) */}
+      <div className="bg-star-dots" aria-hidden="true" />
+      <div className="bg-halftone-stars" aria-hidden="true" />
+      <img src="/flower-halftone.webp" alt="" className="bg-sakura-flower" aria-hidden="true" />
+
+      <div className={`app-shell ${archivo.variable} ${jetbrainsMono.variable}`}>
         <Header />
 
-        {state.lastUpdate === 0 ? (
-          <Center>
-            <Text fw={700}>{t('Monitor State not defined')}</Text>
-          </Center>
-        ) : (
-          <div>
-            <OverallStatus state={state} monitors={monitors} maintenances={maintenances} />
-            <MonitorList monitors={monitors} state={state} />
-          </div>
-        )}
+        <main style={{ flex: 1 }}>
+          {state.lastUpdate === 0 ? (
+            <Center mt="xl">
+              <Text className="font-mono" size="sm" c="dimmed">
+                {t('Monitor State not defined')}
+              </Text>
+            </Center>
+          ) : (
+            <>
+              <OverallStatus state={state} monitors={monitors} maintenances={maintenances} />
+              <MonitorList monitors={monitors} state={state} />
+            </>
+          )}
+        </main>
 
         <Footer />
-      </main>
+      </div>
     </>
   )
 }

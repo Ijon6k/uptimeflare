@@ -1,6 +1,6 @@
 import Head from 'next/head'
 
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Archivo, JetBrains_Mono } from 'next/font/google'
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
 import { maintenances, pageConfig } from '@/uptime.config'
 import Header from '@/components/Header'
@@ -12,7 +12,12 @@ import NoIncidentsAlert from '@/components/NoIncidents'
 import { useTranslation } from 'react-i18next'
 
 export const runtime = 'experimental-edge'
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
+const archivo = Archivo({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-archivo' })
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jb-mono',
+})
 
 function getSelectedMonth() {
   const hash = window.location.hash.replace('#', '')
@@ -87,7 +92,12 @@ export default function IncidentsPage({ monitors }: { monitors: MonitorTarget[] 
         <link rel="icon" href={pageConfig.favicon ?? '/favicon.png'} />
       </Head>
 
-      <main className={jakarta.className}>
+      {/* Static ambient background layers (z-0, pointer-events: none) */}
+      <div className="bg-star-dots" aria-hidden="true" />
+      <div className="bg-halftone-stars" aria-hidden="true" />
+      <img src="/flower-halftone.webp" alt="" className="bg-sakura-flower" aria-hidden="true" />
+
+      <div className={`app-shell ${archivo.variable} ${jetbrainsMono.variable}`}>
         <Header
           style={{
             marginBottom: '40px',
@@ -128,7 +138,7 @@ export default function IncidentsPage({ monitors }: { monitors: MonitorTarget[] 
           </Container>
         </Center>
         <Footer />
-      </main>
+      </div>
     </>
   )
 }
