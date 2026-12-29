@@ -102,13 +102,15 @@ export default function DetailBar({
         }
       >
         <div
+          className="uptime-pill"
           style={{
-            height: '20px',
+            height: '24px',
             width: '7px',
             background: getColor(dayPercent, false),
-            borderRadius: '2px',
+            borderRadius: '999px',
             marginLeft: '1px',
             marginRight: '1px',
+            cursor: dayDownTime > 0 ? 'pointer' : 'default',
           }}
           onClick={() => {
             if (dayDownTime > 0) {

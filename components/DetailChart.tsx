@@ -9,6 +9,7 @@ import {
   Tooltip as ChartTooltip,
   Legend,
   TimeScale,
+  Filler,
 } from 'chart.js'
 import 'chartjs-adapter-moment'
 import { MonitorState, MonitorTarget } from '@/types/config'
@@ -23,7 +24,8 @@ ChartJS.register(
   Title,
   ChartTooltip,
   Legend,
-  TimeScale
+  TimeScale,
+  Filler
 )
 
 export default function DetailChart({
@@ -44,9 +46,21 @@ export default function DetailChart({
     datasets: [
       {
         data: latencyData,
-        borderColor: 'rgb(112, 119, 140)',
-        borderWidth: 2,
+        borderColor: '#a78bfa',
+        borderWidth: 2.25,
+        fill: true,
+        backgroundColor: (context: any) => {
+          const { ctx, chartArea } = context.chart
+          if (!chartArea) return 'rgba(167, 139, 250, 0.14)'
+          const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom)
+          gradient.addColorStop(0, 'rgba(244, 114, 182, 0.24)')
+          gradient.addColorStop(0.5, 'rgba(167, 139, 250, 0.16)')
+          gradient.addColorStop(1, 'rgba(147, 197, 253, 0.0)')
+          return gradient
+        },
         radius: 0,
+        pointHoverRadius: 4,
+        pointHoverBackgroundColor: '#f472b6',
         cubicInterpolationMode: 'monotone' as const,
         tension: 0.4,
       },

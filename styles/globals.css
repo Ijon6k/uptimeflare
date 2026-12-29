@@ -1,0 +1,191 @@
+/* Dreamy Pastel Design System: Pink · Lavender · Sky Blue */
+
+:root {
+  --pastel-pink: #f9a8d4;
+  --pastel-pink-strong: #f472b6;
+  --pastel-lavender: #c4b5fd;
+  --pastel-lavender-strong: #a78bfa;
+  --pastel-blue: #93c5fd;
+  --pastel-sky: #bae6fd;
+  --pastel-mint: #6ee7b7;
+
+  --surface-bg: #fbf8fd;
+  --surface-card: rgba(255, 255, 255, 0.78);
+  --surface-border: rgba(196, 181, 253, 0.45);
+  --surface-shadow: 0 12px 36px -14px rgba(167, 139, 250, 0.22),
+    0 4px 12px -4px rgba(244, 114, 182, 0.12);
+  --text-primary: #2e2440;
+  --text-muted: #766b91;
+}
+
+[data-mantine-color-scheme='dark'] {
+  --surface-bg: #151120;
+  --surface-card: rgba(31, 25, 47, 0.78);
+  --surface-border: rgba(196, 181, 253, 0.2);
+  --surface-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(196, 181, 253, 0.06);
+  --text-primary: #f5f0fb;
+  --text-muted: #a99ec5;
+}
+
+html,
+body {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Soft ambient pastel cloud backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 460px at 12% 10%, rgba(249, 168, 212, 0.34), transparent 70%),
+    radial-gradient(600px 480px at 88% 12%, rgba(186, 230, 253, 0.38), transparent 70%),
+    radial-gradient(720px 520px at 50% 92%, rgba(196, 181, 253, 0.28), transparent 72%);
+}
+
+[data-mantine-color-scheme='dark'] body::before {
+  background:
+    radial-gradient(640px 460px at 12% 8%, rgba(244, 114, 182, 0.16), transparent 70%),
+    radial-gradient(620px 480px at 88% 12%, rgba(125, 211, 252, 0.14), transparent 70%),
+    radial-gradient(740px 520px at 50% 92%, rgba(167, 139, 250, 0.18), transparent 72%);
+}
+
+/* Subtle dotted notebook / starlight texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(167, 139, 250, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, black 35%, transparent 100%);
+}
+
+[data-mantine-color-scheme='dark'] body::after {
+  background-image: radial-gradient(rgba(196, 181, 253, 0.12) 1px, transparent 1px);
+}
+
+/* Frosted pastel monitor card */
+.pastel-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-card) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--surface-shadow) !important;
+  border-radius: 22px !important;
+}
+
+.pastel-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-lavender), var(--pastel-sky));
+  opacity: 0.9;
+}
+
+/* Status halo ring & delicate floating sparkles */
+.status-halo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(249, 168, 212, 0.24),
+    rgba(196, 181, 253, 0.28),
+    rgba(186, 230, 253, 0.28)
+  );
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 10px 28px -10px rgba(167, 139, 250, 0.35);
+}
+
+.sparkle-ornament {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sparkle-top-right {
+  top: -6px;
+  right: -12px;
+  color: var(--pastel-pink-strong);
+}
+
+.sparkle-bottom-left {
+  bottom: 0;
+  left: -14px;
+  color: var(--pastel-lavender-strong);
+}
+
+.sparkle-top-left {
+  top: 8px;
+  left: -24px;
+  color: var(--pastel-blue);
+}
+
+/* Soft pastel uptime pill ticks */
+.uptime-pill {
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.uptime-pill:hover {
+  transform: scaleY(1.18);
+  filter: brightness(1.06);
+}
+
+/* Gradient hairline divider for footer */
+.pastel-divider {
+  height: 1px;
+  border: 0;
+  margin: 28px auto 12px;
+  max-width: 865px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(249, 168, 212, 0.55),
+    rgba(196, 181, 253, 0.65),
+    rgba(147, 197, 253, 0.55),
+    transparent
+  );
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .uptime-pill {
+    transition: none;
+  }
+}
+
+/* Smooth subtle link tint in footer */
+.pastel-footer a {
+  color: var(--pastel-lavender-strong);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pastel-footer a:hover {
+  color: var(--pastel-pink-strong);
+  text-decoration: underline;
+}
+
+[data-mantine-color-scheme='light'] .pastel-footer a {
+  color: #7c3aed;
+}
+
+[data-mantine-color-scheme='light'] .pastel-footer a:hover {
+  color: #db2777;
+}

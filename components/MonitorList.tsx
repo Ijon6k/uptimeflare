@@ -117,9 +117,10 @@ export default function MonitorList({
   return (
     <Center>
       <Card
+        className="pastel-card"
         shadow="sm"
         padding="lg"
-        radius="md"
+        radius="xl"
         ml="md"
         mr="md"
         mt="xl"

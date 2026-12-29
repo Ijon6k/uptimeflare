@@ -7,7 +7,6 @@ const pageConfig: PageConfig = {
   // Links shown at the header of your status page, could set `highlight` to `true`
   links: [
     { link: 'https://github.com/Ijon6k', label: 'GitHub' },
-    { link: 'https://porto.seise.my.id', label: 'Portfolio' },
     // { link: 'mailto:me@example.com', label: 'Email Me', highlight: true },
   ],
 }
