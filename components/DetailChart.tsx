@@ -107,7 +107,7 @@ export default function DetailChart({
         font: {
           family: '"JetBrains Mono", monospace',
           size: 11,
-          weight: 500,
+          weight: 'bold' as const,
         },
         padding: { bottom: 8 },
       },
