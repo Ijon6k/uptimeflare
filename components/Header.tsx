@@ -1,4 +1,4 @@
-import { Group } from '@mantine/core'
+import { Group, Image } from '@mantine/core'
 import Link from 'next/link'
 import classes from '@/styles/Header.module.css'
 import { pageConfig } from '@/uptime.config'
@@ -27,8 +27,14 @@ export default function Header({ style }: { style?: React.CSSProperties }) {
   return (
     <header className={classes.header} style={style}>
       <div className={`dashboard-container ${classes.inner}`}>
-        <Link href="/" className={classes.wordmark}>
-          ijon6k<span className={classes.wordmarkSlash}>{'//'}</span>status
+        <Link href="/" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Image
+            src={pageConfig.logo ?? '/logo.svg'}
+            h={44}
+            w={{ base: 130, sm: 168 }}
+            fit="contain"
+            alt="UptimeFlare"
+          />
         </Link>
 
         <Group gap={6} visibleFrom="sm">

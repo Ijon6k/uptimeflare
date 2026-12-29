@@ -53,10 +53,8 @@ export default function Home({
         <link rel="icon" href={pageConfig.favicon ?? '/favicon.png'} />
       </Head>
 
-      {/* Static ambient background layers (z-0, pointer-events: none) */}
+      {/* Static ambient background layer (z-0, pointer-events: none) */}
       <div className="bg-star-dots" aria-hidden="true" />
-      <div className="bg-halftone-stars" aria-hidden="true" />
-      <img src="/flower-halftone.webp" alt="" className="bg-sakura-flower" aria-hidden="true" />
 
       <div className={`app-shell ${archivo.variable} ${jetbrainsMono.variable}`}>
         <Header />
